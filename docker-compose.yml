@@ -1,9 +1,9 @@
 services:
   aplikasi-paper-network:
     build: .
-    container_name: paper-network-9005
+    container_name: paper-network-9006
     restart: unless-stopped
     ports:
-      - "9005:8501"
+      - "9006:8501"
     environment:
       - TZ=Asia/Jakarta

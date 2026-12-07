@@ -1,25 +1,23 @@
 # Daftar Project yang Akan Di-deploy ke Server LAB
 
-Nama          : ................................
-NIM           : 230411100060
-Mata kuliah   : Pencarian dan Penambangan Web
-Tanggal target: Kamis, 10 Desember 2026
+Nama: ................................
+NIM: 230411100060
+Mata kuliah: Pencarian dan Penambangan Web
+Target deploy: Kamis, 10 Desember 2026
 
-## Aturan port
+## Pembagian port
 
-Port sisi kiri (host) dibedakan untuk setiap mahasiswa, mulai dari 9001.
-Port sisi kanan (container) tetap 8501 karena itu port Streamlit di dalam
-image. Project ini mendapat port host 9005.
+Port host dibedakan per mahasiswa, mulai 9001. Port di dalam container tetap
+8501 karena itu port Streamlit. Project ini memakai port host 9006.
 
 | No | Nama Project | Repository | Port Host | Port Container | Status |
 |----|--------------|------------|-----------|----------------|--------|
-| 1  | Aplikasi Paper Network (SLR) | https://github.com/dummymhs/aplikasi-paper-network | 9005 | 8501 | Siap deploy |
+| 1  | Aplikasi Paper Network (SLR) | https://github.com/dummymhs/aplikasi-paper-network | 9006 | 8501 | Siap deploy |
 
-Project lain ditambahkan di bawahnya dengan port 9001, 9002, dan seterusnya
-sesuai pembagian. Setiap project memakai folder sendiri dan
-`docker-compose.yml` sendiri supaya tidak saling bentrok.
+Project lain menyusul di bawahnya dengan port sesuai pembagian. Tiap project
+punya folder dan `docker-compose.yml` sendiri supaya tidak bentrok.
 
-## Cara deploy di server
+## Deploy
 
 ```bash
 git clone https://github.com/dummymhs/aplikasi-paper-network.git
@@ -27,9 +25,9 @@ cd aplikasi-paper-network
 docker compose up -d --build
 ```
 
-Akses dari browser: `http://IP_SERVER:9005`
+Akses: `http://IP_SERVER:9006`
 
-Perintah perawatan:
+Perawatan:
 
 ```bash
 docker compose ps
@@ -37,6 +35,6 @@ docker compose logs -f
 docker compose down
 ```
 
-Nomor port pada `docker-compose.yml` sudah diset 9005. Jika pembagian dari
-laboratorium berubah, angka di sisi kiri bagian `ports` disesuaikan lalu
-container dijalankan ulang dengan `docker compose up -d`.
+Port di `docker-compose.yml` sudah diset 9006. Kalau pembagian dari laboratorium
+berubah, angka di sisi kiri bagian `ports` diganti lalu container dijalankan
+ulang.
