@@ -1,0 +1,9 @@
+services:
+  aplikasi-paper-network:
+    build: .
+    container_name: paper-network-9001
+    restart: unless-stopped
+    ports:
+      - "9001:8501"
+    environment:
+      - TZ=Asia/Jakarta
